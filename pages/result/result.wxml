@@ -1,0 +1,75 @@
+<!--pages/result/result.wxml-->
+<view class="container">
+  <!-- 卦象展示 -->
+  <view class="gua-display">
+    <view class="gua-symbol">
+      <text class="gua-num">第{{result.guaNum}}卦</text>
+      <text class="gua-name">{{result.hexagram.name}}</text>
+      <text class="gua-other">{{result.hexagram.otherName}}</text>
+    </view>
+    
+    <!-- 卦画 -->
+    <view class="gua-hua">
+      <view class="gua-row" wx:for="{{result.yaoList}}" wx:key="index" wx:for-index="idx">
+        <view class="yao-line {{item.yao === 1 ? 'yang' : 'yin'}} {{item.isChanging ? 'changing' : ''}}">
+          <text wx:if="{{item.isChanging}}">↔</text>
+        </view>
+        <text class="yao-label">{{6 - idx}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 卦辞 -->
+  <view class="card">
+    <view class="card-title">📜 卦辞</view>
+    <text class="gua-ci">{{result.hexagram.guaCi}}</text>
+  </view>
+
+  <!-- 解读 -->
+  <view class="card">
+    <view class="card-title">💡 卦象解读</view>
+    <text class="explain-text">{{result.hexagram.explanation}}</text>
+  </view>
+
+  <!-- 卦义 -->
+  <view class="card">
+    <view class="card-title">🎯 卦义</view>
+    <text class="explain-text">{{result.hexagram.meaning}}</text>
+  </view>
+
+  <!-- 吉凶 -->
+  <view class="card">
+    <view class="card-title">🧧 吉凶</view>
+    <view class="jixiong">
+      <text class="jx-badge {{result.hexagram.judegment === '大吉' || result.hexagram.judegment === '大凶' ? 'special' : ''}}">{{result.hexagram.judegment}}</text>
+    </view>
+    <text class="advice-text">{{result.hexagram.advice}}</text>
+  </view>
+
+  <!-- 变卦 -->
+  <view class="card" wx:if="{{result.bianGua}}">
+    <view class="card-title">🔄 变卦</view>
+    <view class="bian-gua">
+      <view class="bian-item">
+        <text class="bian-label">变后</text>
+        <text class="bian-name">{{result.bianGua.name}}</text>
+        <text class="bian-other">{{result.bianGua.otherName}}</text>
+      </view>
+      <text class="changing-info">第{{result.changingYao.length}}个爻发生变化</text>
+    </view>
+    <text class="explain-text">{{result.bianGua.explanation}}</text>
+  </view>
+
+  <!-- 动爻 -->
+  <view class="card" wx:if="{{result.changingYao.length > 0}}">
+    <view class="card-title">⚡ 动爻提示</view>
+    <view class="changing-list">
+      <text wx:for="{{result.changingYao}}" wx:key="*this">第{{item}}爻动</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="btn-area">
+    <button class="btn btn-secondary" bindtap="divineAgain">再占一卦</button>
+  </view>
+</view>

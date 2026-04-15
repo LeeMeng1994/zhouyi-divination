@@ -1,0 +1,46 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="logo-area">
+      <text class="logo-text">周易</text>
+      <text class="logo-sub">易经六十四卦</text>
+    </view>
+    <text class="desc">心诚则灵 占卜未来</text>
+  </view>
+
+  <!-- 八卦展示 -->
+  <view class="bagua-display">
+    <view class="bagua-item" wx:for="{{bagua}}" wx:key="index">
+      <text class="bagua-symbol">{{item.symbol}}</text>
+      <text class="bagua-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 说明 -->
+  <view class="intro-card">
+    <view class="intro-title">📖 占卜说明</view>
+    <view class="intro-text">
+      <text>1. 抛掷6次硬币，每次3枚</text>
+      <text>2. 根据正反面计算爻值</text>
+      <text>3. 生成64卦中的某一卦</text>
+      <text>4. 分析卦象吉凶及运势</text>
+    </view>
+  </view>
+
+  <!-- 按钮 -->
+  <view class="btn-area">
+    <button class="btn btn-primary" bindtap="startDivination">开始占卜</button>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="history-card" wx:if="{{history.length > 0}}">
+    <view class="history-title">📜 最近占卜</view>
+    <view class="history-list">
+      <view class="history-item" wx:for="{{history}}" wx:key="index" bindtap="viewResult" data-index="{{index}}">
+        <text class="history-gua">{{item.hexagram.name}}</text>
+        <text class="history-date">{{item.date}}</text>
+      </view>
+    </view>
+  </view>
+</view>
